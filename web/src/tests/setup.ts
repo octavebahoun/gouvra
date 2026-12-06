@@ -13,8 +13,11 @@ Object.defineProperty(window, "matchMedia", {
       onchange: null,
       addEventListener: () => undefined,
       removeEventListener: () => undefined,
+      // The stub implements the whole MediaQueryList interface, its legacy methods included.
+      /* eslint-disable @typescript-eslint/no-deprecated */
       addListener: () => undefined,
       removeListener: () => undefined,
+      /* eslint-enable @typescript-eslint/no-deprecated */
       dispatchEvent: () => false,
     }) as MediaQueryList,
 });

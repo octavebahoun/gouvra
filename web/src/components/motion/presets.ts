@@ -1,4 +1,4 @@
-import type { Transition, Variants } from "motion/react";
+import { stagger, type Transition, type Variants } from "motion/react";
 
 /**
  * Motion tokens. Movement serves information: it signals state changes, arrivals and feedback.
@@ -36,10 +36,10 @@ export const scaleIn: Variants = {
 };
 
 /** Parent variant that staggers its children's "visible" state (lists, grids). */
-export function staggerChildren(stagger = 0.035, delayChildren = 0): Variants {
+export function staggerChildren(interval = 0.035, startDelay = 0): Variants {
   return {
     hidden: {},
-    visible: { transition: { staggerChildren: stagger, delayChildren } },
+    visible: { transition: { delayChildren: stagger(interval, { startDelay }) } },
     exit: {},
   };
 }
