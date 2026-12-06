@@ -107,9 +107,12 @@ export function PreferencesSync() {
     }
     const stored = server.current;
     if (!stored) return;
+    // Only what changed on this device. Applying the profile is not atomic: languages load
+    // lazily, so the theme can land a render before the language, and the default language still
+    // showing then is not a choice to send back (it would overwrite the saved one).
     const changes: { theme?: ThemePreference; locale?: Language } = {};
-    if (preference !== stored.theme) changes.theme = preference;
-    if (language !== stored.locale) changes.locale = language;
+    if (preference !== before.theme && preference !== stored.theme) changes.theme = preference;
+    if (language !== before.language && language !== stored.locale) changes.locale = language;
     if (!changes.theme && !changes.locale) return;
     saveProfile(changes, {
       onError: () => toast.error(t("preferences.saveFailed"), { id: "preferences-save" }),
