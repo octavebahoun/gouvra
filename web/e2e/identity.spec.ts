@@ -156,10 +156,19 @@ test("preferences: theme and language follow the account", async ({ browser }) =
   await page.goto("/account");
   await page.getByRole("radio", { name: "Dark" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  // The interface switches at once; the profile is saved in the background. Wait for that save,
+  // or the second device below can sign in before it lands.
+  const localeSaved = page.waitForResponse(
+    (response) =>
+      response.request().method() === "PATCH" &&
+      response.url().endsWith("/api/v1/me") &&
+      (response.request().postDataJSON() as { locale?: string } | null)?.locale === "fr",
+  );
   await page.getByRole("radio", { name: "Français" }).click();
   await expect(
     page.getByRole("heading", { name: "Profil et préférences", level: 1 }),
   ).toBeVisible();
+  expect((await localeSaved).ok()).toBe(true);
 
   // A fresh device gets the same choices from the profile.
   const other = await browser.newContext();
