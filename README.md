@@ -6,7 +6,7 @@
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-0.1.0-green.svg)](CHANGELOG.md)
 
-> **[Live demo](https://gouvra.excellenceteam.site)**: sign in with `demo@gouvra.dev` / `gouvra-demo`. Sign-up is closed, and the demo resets every night.
+> **[Live demo](https://gouvra.excellenceteam.site)**: sign in with `gouvra@send.excellenceteam.site` / `gouvra-demo`. Sign-up is closed, and the demo resets every night.
 
 ![Gouvra — a real agent run followed live, in dark mode: each model call and tool call appears as it happens, with its tokens and cost](docs/images/execution-live.gif)
 
@@ -247,7 +247,7 @@ scripts/ci-local
 
 **Gouvra** est la *control room* open-source et auto-hébergée pour construire, exécuter et superviser des agents IA, avec des coûts honnêtes et des modèles locaux.
 
-> **[Démo en ligne](https://gouvra.excellenceteam.site)** : connectez-vous avec `demo@gouvra.dev` / `gouvra-demo`. Les inscriptions sont fermées et la démo est remise à zéro chaque nuit.
+> **[Démo en ligne](https://gouvra.excellenceteam.site)** : connectez-vous avec `gouvra@send.excellenceteam.site` / `gouvra-demo`. Les inscriptions sont fermées et la démo est remise à zéro chaque nuit.
 
 **Pourquoi Gouvra ?**
 
