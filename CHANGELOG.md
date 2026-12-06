@@ -15,6 +15,9 @@ All notable changes are documented here. The format follows
 ### Security
 - Allowing private networks never opens link-local, cloud metadata, multicast or reserved
   addresses.
+- The labelled demo account keeps its password, address and sessions, and lists only the
+  visitor's own session; its workspace cannot be deleted or transferred and sends no
+  invitations. A public demo's visitors can no longer lock each other out or e-mail strangers.
 
 ## [0.1.0] — 2026-10-12
 

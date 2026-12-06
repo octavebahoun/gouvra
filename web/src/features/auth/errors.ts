@@ -59,6 +59,9 @@ export function describeProblem(error: unknown, t: TFunction<"auth">): FormProbl
     if (error.code === "signup_disabled") {
       return { kind: "message", message: t("errors.signupDisabled"), requestId: null };
     }
+    if (error.code === "demo_account") {
+      return { kind: "message", message: t("errors.demoAccount"), requestId: null };
+    }
     return { kind: "server", requestId: error.requestId };
   }
   return { kind: "server", requestId: null };

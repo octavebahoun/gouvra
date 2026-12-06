@@ -20,7 +20,7 @@ from gouvra.core.authz import (
     workspace_access,
 )
 from gouvra.core.context import current_client_ip
-from gouvra.core.errors import Forbidden, ValidationFailed
+from gouvra.core.errors import DemoAccountLocked, Forbidden, ValidationFailed
 from gouvra.modules.identity.auth import check_origin
 from gouvra.modules.identity.models import User
 from gouvra.modules.identity.schemas import TokenIn
@@ -61,6 +61,12 @@ async def _out(db: DbSession, workspace: Workspace, role: str) -> WorkspaceOut:
         created_at=workspace.created_at,
         permissions=sorted(p.value for p in ROLE_PERMISSIONS[Role(role)]),
     )
+
+
+def _forbid_on_demo(ctx: Ctx) -> None:
+    """The shared demo workspace keeps its owner, and sends no e-mail to addresses visitors type."""
+    if ctx.workspace.is_demo:
+        raise DemoAccountLocked()
 
 
 def _invitation_out(invitation: Invitation, inviter: str | None) -> InvitationOut:
@@ -129,6 +135,7 @@ async def delete_workspace(
     db: DbSession,
     ctx: Annotated[Ctx, workspace_access(Permission.WORKSPACE_DELETE)],
 ) -> None:
+    _forbid_on_demo(ctx)
     await service.delete_workspace(db, ctx, payload.confirm_name)
 
 
@@ -276,6 +283,7 @@ async def transfer_ownership(
     db: DbSession,
     ctx: Annotated[Ctx, workspace_access(Permission.OWNERSHIP_TRANSFER)],
 ) -> None:
+    _forbid_on_demo(ctx)
     await service.transfer_ownership(db, ctx, payload.user_id)
 
 
@@ -299,6 +307,7 @@ async def create_invitation(
     db: DbSession,
     ctx: Annotated[Ctx, workspace_access(Permission.INVITATIONS_MANAGE)],
 ) -> InvitationOut:
+    _forbid_on_demo(ctx)
     await ratelimit.hit(ratelimit.INVITES_PER_WORKSPACE, str(ctx.workspace_id))
     invitation = await service.create_invitation(db, ctx, payload.email, payload.role)
     return _invitation_out(invitation, ctx.actor.user.display_name if ctx.actor.user else None)
@@ -312,6 +321,7 @@ async def resend_invitation(
     db: DbSession,
     ctx: Annotated[Ctx, workspace_access(Permission.INVITATIONS_MANAGE)],
 ) -> InvitationOut:
+    _forbid_on_demo(ctx)
     await ratelimit.hit(ratelimit.INVITES_PER_WORKSPACE, str(ctx.workspace_id))
     invitation = await service.resend_invitation(db, ctx, invitation_id)
     return _invitation_out(invitation, ctx.actor.user.display_name if ctx.actor.user else None)
