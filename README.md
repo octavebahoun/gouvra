@@ -6,7 +6,15 @@
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-0.1.0-green.svg)](CHANGELOG.md)
 
-> **[Live demo](https://gouvra.excellenceteam.site)**: sign in with `gouvra@send.excellenceteam.site` / `gouvra-demo`. Sign-up is closed, and the demo resets every night.
+## 🚀 Try the live demo
+
+| | |
+|---|---|
+| **Open** | **https://gouvra.excellenceteam.site** |
+| **E-mail** | `gouvra@send.excellenceteam.site` |
+| **Password** | `gouvra-demo` |
+
+One account shared by every visitor, with real agents, runs (including a failed one to diagnose), an evaluation, a workflow and automations. Sign-up is closed, real model calls are capped at about $1 a day, and everything is reset every night at 04:00 UTC.
 
 ![Gouvra — a real agent run followed live, in dark mode: each model call and tool call appears as it happens, with its tokens and cost](docs/images/execution-live.gif)
 
@@ -130,9 +138,9 @@ scripts/gen-secrets          # generates every internal secret into .env
 docker compose up -d         # first build takes a few minutes
 ```
 
-Open **http://localhost:8080** and sign in with the demo account:
+On **your own install** (not the live demo above), open **http://localhost:8080** and sign in with the local demo account:
 - Email: `demo@gouvra.dev`
-- Password: `DEMO_PASSWORD` from `.env`
+- Password: `DEMO_PASSWORD` from your `.env` (written by `scripts/gen-secrets`)
 
 The workspace is labelled *Demo*. Or create your own account — confirmation e-mails land in Mailpit at **http://localhost:8025**.
 
@@ -247,7 +255,15 @@ scripts/ci-local
 
 **Gouvra** est la *control room* open-source et auto-hébergée pour construire, exécuter et superviser des agents IA, avec des coûts honnêtes et des modèles locaux.
 
-> **[Démo en ligne](https://gouvra.excellenceteam.site)** : connectez-vous avec `gouvra@send.excellenceteam.site` / `gouvra-demo`. Les inscriptions sont fermées et la démo est remise à zéro chaque nuit.
+### 🚀 Essayer la démo en ligne
+
+| | |
+|---|---|
+| **Adresse** | **https://gouvra.excellenceteam.site** |
+| **E-mail** | `gouvra@send.excellenceteam.site` |
+| **Mot de passe** | `gouvra-demo` |
+
+Un seul compte partagé par tous les visiteurs. Les inscriptions sont fermées, les appels aux vrais modèles sont plafonnés à environ 1 $ par jour, et tout est remis à zéro chaque nuit à 4 h UTC.
 
 **Pourquoi Gouvra ?**
 
@@ -264,7 +280,7 @@ scripts/gen-secrets
 docker compose up -d
 ```
 
-Ouvrez **http://localhost:8080** et connectez-vous avec `demo@gouvra.dev` (mot de passe dans `.env`).
+Sur **votre propre installation** (pas la démo en ligne), ouvrez **http://localhost:8080** et connectez-vous avec `demo@gouvra.dev` ; le mot de passe est `DEMO_PASSWORD` dans votre `.env`, écrit par `scripts/gen-secrets`.
 
 **Licence :** Apache-2.0. **Documentation :** voir ci-dessus.
 
