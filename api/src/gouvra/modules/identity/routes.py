@@ -14,7 +14,7 @@ from gouvra.core import ratelimit
 from gouvra.core.authz import AnyActor, DbSession
 from gouvra.core.config import get_settings
 from gouvra.core.context import current_client_ip
-from gouvra.core.errors import AppError, NotFound, Unauthorized
+from gouvra.core.errors import AppError, DemoAccountLocked, NotFound, Unauthorized
 from gouvra.core.security import clear_session_cookies, set_session_cookies
 from gouvra.modules.audit.service import record
 from gouvra.modules.identity import oauth, service
@@ -303,6 +303,8 @@ async def update_me(payload: ProfileUpdateIn, actor: AnyActor, db: DbSession) ->
 async def change_password(payload: ChangePasswordIn, actor: AnyActor, db: DbSession) -> None:
     if actor.user is None:
         raise Unauthorized()
+    if actor.user.is_demo:
+        raise DemoAccountLocked()
     await ratelimit.hit(ratelimit.LOGIN_PER_ACCOUNT, actor.user.email)
     await service.change_password(
         db, actor.user, actor.session, payload.current_password, payload.new_password
@@ -313,6 +315,8 @@ async def change_password(payload: ChangePasswordIn, actor: AnyActor, db: DbSess
 async def change_email(payload: EmailChangeIn, actor: AnyActor, db: DbSession) -> Accepted:
     if actor.user is None:
         raise Unauthorized()
+    if actor.user.is_demo:
+        raise DemoAccountLocked()
     await ratelimit.hit(ratelimit.EMAIL_PER_ADDRESS, actor.user.email)
     await service.request_email_change(db, actor.user, payload.new_email, payload.password)
     return Accepted(message="We sent a confirmation link to the new address.")
@@ -323,6 +327,10 @@ async def my_sessions(actor: AnyActor, db: DbSession) -> list[SessionItem]:
     if actor.user is None:
         raise Unauthorized()
     current_id = actor.session.id if actor.session else None
+    sessions = await service.list_sessions(db, actor.user)
+    if actor.user.is_demo:
+        # Everyone signs in to the demo account: other visitors' addresses are not ours to show.
+        sessions = [s for s in sessions if s.id == current_id]
     return [
         SessionItem(
             id=s.id,
@@ -334,7 +342,7 @@ async def my_sessions(actor: AnyActor, db: DbSession) -> list[SessionItem]:
             auth_method=s.auth_method,
             current=s.id == current_id,
         )
-        for s in await service.list_sessions(db, actor.user)
+        for s in sessions
     ]
 
 
@@ -348,6 +356,8 @@ async def revoke_my_session(
 ) -> None:
     if actor.user is None:
         raise Unauthorized()
+    if actor.user.is_demo and (actor.session is None or actor.session.id != session_id):
+        raise DemoAccountLocked()
     await service.revoke_session(db, actor.user, session_id)
     await db.commit()
     if actor.session is not None and actor.session.id == session_id:
@@ -358,6 +368,8 @@ async def revoke_my_session(
 async def revoke_other_sessions(actor: AnyActor, db: DbSession) -> dict[str, int]:
     if actor.user is None:
         raise Unauthorized()
+    if actor.user.is_demo:
+        raise DemoAccountLocked()
     count = await service.revoke_all_sessions(
         db, actor.user.id, except_id=actor.session.id if actor.session else None
     )

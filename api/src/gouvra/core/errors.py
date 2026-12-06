@@ -60,6 +60,13 @@ class Forbidden(AppError):
     title = "You do not have permission to perform this action"
 
 
+class DemoAccountLocked(Forbidden):
+    """The shared demo account: visitors must not lock each other out or e-mail strangers."""
+
+    code = "demo_account"
+    title = "Not available on the shared demo account"
+
+
 class NotFound(AppError):
     status_code = 404
     code = "not_found"
