@@ -276,4 +276,4 @@ Ouvrez **http://localhost:8080** et connectez-vous avec `demo@gouvra.dev` (mot d
 
 ---
 
-**Made with ❤️ by [Octave Bahoun](https://github.com/octavebahoun).**
+**Made by [Octave Bahoun](https://github.com/octavebahoun) computer science student**
